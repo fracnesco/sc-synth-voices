@@ -1,5 +1,5 @@
 // =====================================================================
-// SynthVoices - the eleven pitched voices of sc-synth-voices, together.
+// SynthVoices - the twelve pitched voices of sc-synth-voices, together.
 // Each is a SynthVoice (sc-synth-kit): a class with its SynthDef, its
 // parameters and its presets, playable on its own or, built for SuperDirt,
 // from Tidal under its old name (sdgacid ... sdgsync, SuperDirtGUI's synths/).

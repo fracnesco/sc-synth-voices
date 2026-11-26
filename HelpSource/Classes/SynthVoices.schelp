@@ -1,19 +1,20 @@
 TITLE:: SynthVoices
-summary:: eleven pitched synth voices with presets, for SuperDirt and Tidal or played on their own
+summary:: twelve pitched synth voices with presets, for SuperDirt and Tidal or played on their own
 categories:: Libraries>SynthVoices
 related:: Classes/SynthVoice, Classes/SynthVoiceWindow, Classes/DrumMachine
 
 DESCRIPTION::
-sc-synth-voices is eleven pitched voices, each a link::Classes/SynthVoice:: (sc-synth-kit): a class with its SynthDef, its
+sc-synth-voices is twelve pitched voices, each a link::Classes/SynthVoice:: (sc-synth-kit): a class with its SynthDef, its
 parameters and ten presets. In SuperDirt and Tidal they keep the names they had in SuperDirtGUI - code::sdgacid:: ...
 code::sdgsync:: - and sound exactly as they did there; SuperDirtGUI's code::synths/:: files hand them to SuperDirt. On their
-own they play as plain synths: code::note:: (or code::freq::) is the pitch, 0 is c5; a note lasts code::sustain:: seconds,
+own they play as plain synths (the twelfth, SVCollide, code::sdgcollide::, was made here): code::note:: (or code::freq::) is the pitch, 0 is c5; a note lasts code::sustain:: seconds,
 its attack and release inside it.
 
 table::
 ## strong::class:: || strong::Tidal:: || strong::what it is::
 ## SVAcid || sdgacid || a 303-like voice: one oscillator, a resonant low pass with an envelope
 ## SVChoir || sdgchoir || three voices through the formants of a vowel, with breath
+## SVCollide || sdgcollide || modal synthesis: a mallet or a bow on two resonating objects, side by side or one into the other
 ## SVFM || sdgfm || two-operator FM: electric piano, bells, metal
 ## SVLead || sdglead || a mono lead: two saws and a square, a filter, late vibrato
 ## SVPad || sdgpad || a warm analog pad: drifting saws and pulses, a moving filter
@@ -40,7 +41,7 @@ Pbind(\instrument, SVAcid.soloName, \dur, 0.125, \note, Pseq([-24, -24, -12, -24
 CLASSMETHODS::
 
 METHOD:: voices
-The eleven voice classes.
+The twelve voice classes.
 
 METHOD:: names
 Their Tidal names.

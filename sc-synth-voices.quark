@@ -1,0 +1,11 @@
+(
+	name: "SynthVoices",
+	summary: "eleven pitched synth voices - acid, choir, FM, lead, pad, pluck, reese, strings, sub, supersaw, sync - each with presets, for SuperDirt and Tidal or played on their own",
+	version: "0.1.0",
+	author: "Francesco Corvi",
+	url: "https://github.com/fracnesco/sc-synth-voices.git",
+	license: "MIT",
+	copyright: "Copyright (c) 2026 Francesco Corvi",
+	schelp: "HelpSource",
+	dependencies: ["https://github.com/fracnesco/sc-synth-kit.git"]
+)

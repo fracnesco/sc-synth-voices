@@ -1,0 +1,50 @@
+TITLE:: SynthVoices
+summary:: eleven pitched synth voices with presets, for SuperDirt and Tidal or played on their own
+categories:: Libraries>SynthVoices
+related:: Classes/SynthVoice, Classes/SynthVoiceWindow, Classes/DrumMachine
+
+DESCRIPTION::
+sc-synth-voices is eleven pitched voices, each a link::Classes/SynthVoice:: (sc-synth-kit): a class with its SynthDef, its
+parameters and ten presets. In SuperDirt and Tidal they keep the names they had in SuperDirtGUI - code::sdgacid:: ...
+code::sdgsync:: - and sound exactly as they did there; SuperDirtGUI's code::synths/:: files hand them to SuperDirt. On their
+own they play as plain synths: code::note:: (or code::freq::) is the pitch, 0 is c5; a note lasts code::sustain:: seconds,
+its attack and release inside it.
+
+table::
+## strong::class:: || strong::Tidal:: || strong::what it is::
+## SVAcid || sdgacid || a 303-like voice: one oscillator, a resonant low pass with an envelope
+## SVChoir || sdgchoir || three voices through the formants of a vowel, with breath
+## SVFM || sdgfm || two-operator FM: electric piano, bells, metal
+## SVLead || sdglead || a mono lead: two saws and a square, a filter, late vibrato
+## SVPad || sdgpad || a warm analog pad: drifting saws and pulses, a moving filter
+## SVPluck || sdgpluck || a plucked string (Karplus-Strong)
+## SVReese || sdgreese || the reese bass: detuned saws that beat, a sine under them
+## SVStrings || sdgstrings || a string machine: a saw an octave doubled, a chorus of three delays
+## SVSub || sdgsub || a sub bass: a sine with a quick drop and drive
+## SVSupersaw || sdgsupersaw || seven saws detuned the JP-8000 way
+## SVSync || sdgsync || a hard sync lead
+::
+
+On their own, a note is as loud as SuperDirt plays it at gain 1; code::amp:: 1 is that level, code::pan:: goes 0 to 1.
+
+code::
+SynthVoices.add(s);
+SVPad.play((n: 3, note: 4, sustain: 2));
+SVSupersaw.gui;      // its window: display, macros, morph, vary, a keyboard (needs sc-fx-kit)
+::
+
+code::
+Pbind(\instrument, SVAcid.soloName, \dur, 0.125, \note, Pseq([-24, -24, -12, -24], inf), \sustain, 0.2).play;
+::
+
+CLASSMETHODS::
+
+METHOD:: voices
+The eleven voice classes.
+
+METHOD:: names
+Their Tidal names.
+
+METHOD:: add
+Every voice's solo def, synced if a server is given.
+ARGUMENT:: server
